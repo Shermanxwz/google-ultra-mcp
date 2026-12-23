@@ -1,0 +1,18 @@
+[Unit]
+Description=Loopback OAuth 2.0 Client-Credentials Bridge for agent-web Colab Inference
+After=network-online.target google-ultra-gateway.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=google-ultra
+WorkingDirectory=/opt/google-ultra-mcp
+EnvironmentFile=/etc/google-ultra-gateway/colab-infer-bridge.env
+ExecStart=/opt/google-ultra-mcp/.venv/bin/python /opt/google-ultra-mcp/colab_infer_bridge.py
+Restart=always
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

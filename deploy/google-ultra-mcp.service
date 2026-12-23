@@ -1,0 +1,16 @@
+[Unit]
+Description=Google Cloud & Colab Pro+ Official ADC MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=google-ultra
+WorkingDirectory=/opt/google-ultra-mcp
+ExecStart=/opt/google-ultra-mcp/.venv/bin/python /opt/google-ultra-mcp/server.py
+Restart=always
+RestartSec=3
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

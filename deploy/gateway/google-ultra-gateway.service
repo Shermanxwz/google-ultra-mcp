@@ -1,0 +1,15 @@
+[Unit]
+Description=Google Ultra MCP OAuth & Colab GPU Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=google-ultra
+WorkingDirectory=/opt/google-ultra-mcp
+ExecStart=/opt/google-ultra-mcp/.venv/bin/python /opt/google-ultra-mcp/gateway.py /etc/google-ultra-gateway/config.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
