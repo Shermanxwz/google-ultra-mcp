@@ -393,12 +393,12 @@ class OfficialColabMCPClient:
     async def list_official_tools(self, *, force_refresh: bool = False) -> list[dict[str, Any]]:
         """Return sanitized official tools under `colab_api_*`, refreshing dynamically on TTL."""
         now = time.monotonic()
-        if not force_refresh and self._tools_cache and (now - self._tools_cache_ts) < self.cache_ttl_seconds:
+        if not force_refresh and self._tools_cache and self._tools_cache_ts > 0.0 and (now - self._tools_cache_ts) < self.cache_ttl_seconds:
             return copy.deepcopy(self._tools_cache)
 
         async with self._tools_lock:
             now = time.monotonic()
-            if not force_refresh and self._tools_cache and (now - self._tools_cache_ts) < self.cache_ttl_seconds:
+            if not force_refresh and self._tools_cache and self._tools_cache_ts > 0.0 and (now - self._tools_cache_ts) < self.cache_ttl_seconds:
                 return copy.deepcopy(self._tools_cache)
             try:
                 resp = await self._rpc("tools/list", {}, timeout=20.0)
